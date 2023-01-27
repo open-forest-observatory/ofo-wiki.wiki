@@ -16,6 +16,6 @@ Page for preparing the metadata requirements for OFO datasets
 
 ### Project-level (single time point)
 
-### Sub-project level (mission or flight)
+### Sub-project level (mission)
 
 
