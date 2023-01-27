@@ -12,5 +12,5 @@
 
 ## Admin tasks
 
-* Identify available field stem map data [tracking sheet](https://docs.google.com/spreadsheets/d/1swcUFtXI-KRwieRFyfAuOo_hUAe1hAJuia18xyEVYu8/edit?usp=sharing)
-* Coordinate access to NEON and other field sites [tracking sheet](https://docs.google.com/spreadsheets/d/1swcUFtXI-KRwieRFyfAuOo_hUAe1hAJuia18xyEVYu8/edit?usp=sharing)
+* Identify available field stem map data ([tracking sheet](https://docs.google.com/spreadsheets/d/1swcUFtXI-KRwieRFyfAuOo_hUAe1hAJuia18xyEVYu8/edit?usp=sharing))
+* Coordinate access to NEON and other field sites ([tracking sheet](https://docs.google.com/spreadsheets/d/1swcUFtXI-KRwieRFyfAuOo_hUAe1hAJuia18xyEVYu8/edit?usp=sharing))
