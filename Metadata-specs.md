@@ -1,4 +1,4 @@
-Page for preparing the metadata requirements for OFO datasets
+Page for preparing the metadata requirements for OFO datasets. This is **very incomplete** and **in development**.
 
 ## Field stem maps
 
