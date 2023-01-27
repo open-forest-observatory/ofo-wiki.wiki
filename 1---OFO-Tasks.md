@@ -2,6 +2,7 @@
 
 * [Next steps on metashape-version-effect](https://github.com/open-forest-observatory/metashape-version-effect/issues?q=is%3Aopen+is%3Aissue+label%3Anear-term)
 * [Enhancements to automate-metashape](https://github.com/open-forest-observatory/automate-metashape/issues)
+* Write up wiki on use of Jetstream for OFO dev
 
 ## Medium-term dev tasks
 
