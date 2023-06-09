@@ -25,7 +25,7 @@ VM creation is currently a partially manual process, until CyVerse's CACAO is ab
 
 Now you should be the only one who can access this instance/VM, so it should be safe to store credentials on. Examples of credentials you might store are: a Box account login (stored in `rclone`), so you can transfer files between the VM and Box; GitHub credentials, so you can push to repos without entering a password every time.
 
-**RStudio Server:** RStudio Server is installed and can be accessed at `<ip address>:8787`. However, this form of access *should not be used* because it does not use a SSL connection and it involves sending user credentials (which could be intercepted). Configure your VM to use SSL for RStudio Server by following the instructions [here](https://stackoverflow.com/questions/53102584/how-can-i-set-up-an-rstudio-server-to-run-with-ssl-on-aws). Once configured, you can access RStudio Server over SSL at `https://<ip address>`. We are working to build this setup into the OFO dev image template. 
+**RStudio Server setup:** RStudio Server is installed and can be accessed at `<ip address>:8787`. However, this form of access *should not be used* because it does not use a SSL connection and it involves sending user credentials (which could be intercepted). Configure your VM to use SSL for RStudio Server by following the instructions [here](https://stackoverflow.com/questions/53102584/how-can-i-set-up-an-rstudio-server-to-run-with-ssl-on-aws). Once configured, you can access RStudio Server over SSL at `https://<ip address>`. We are working to build this setup into the OFO dev image template. 
 
 #### GUI remote desktop access to VMs
 
