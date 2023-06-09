@@ -53,6 +53,12 @@ It is **very important** that you shelve your instances when not using them, esp
 ### Resizing
 
 Resize an instance via the Actions menu on the top right of the instance page in [Exosphere](https://jetstream2.exosphere.app/). This is super useful to enable you do do simple tasks like coding and low-compute testing with a small instance (uses less of our allocation budget) and then sizing up when necessary for large compute jobs. Note that resizing involves a reboot, so any unsaved work will be lost.
+
+### More details
+
+More details on instance access and management can be found in the [Jetstream2 documentation](https://docs.jetstream-cloud.org/), including:
+- [Accessing an Exosphere Instance](https://docs.jetstream-cloud.org/ui/exo/access-instance/)
+- [Instance Management Actions](https://docs.jetstream-cloud.org/ui/exo/manage/#instance-management-actions)
  
 ## Jupyter notebook
 
