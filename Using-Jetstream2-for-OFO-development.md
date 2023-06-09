@@ -6,7 +6,7 @@ These steps are required once per new user.
 
 1. Create an [ACCESS](https://access-ci.org/) account and provide your username to Derek, Mike, or Tyson so they can add you to our project.
 1. Create (or locate an existing) SSH key.
-1. Add your public SSH key in [Exosphere](https://jetstream2.exosphere.app/): go to our project/allocation, click Create in the top right, and click SSH Public Key. Enter a public key name (e.g. `derek-laptop01`) and the key text.
+1. Add your public SSH key in [Exosphere](https://jetstream2.exosphere.app/): Log in with our ACCESS credentials (once added to our project), go to our project/allocation, click Create in the top right, and click SSH Public Key. Enter a public key name (e.g. `derek-laptop01`) and the key text.
 
 ### New VMs
 
