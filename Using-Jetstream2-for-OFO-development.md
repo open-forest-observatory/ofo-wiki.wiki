@@ -35,6 +35,24 @@ GUI (remote desktop) access is useful for tasks such as viewing geospatial data 
 1. For the Name, enter `<original VM name>_exo`. Choose the size (recommend starting with m3.small and upsizing later if necessary). The root disk size selected is irrelevant (it will use what the source image used). Enable web desktop. Choose your SSH public key. Click Create. Wait for the instance to build.
 
 This new Exosphere-generated instance will be the same as your original instance except (1) it will have more features (especially Web Desktop) accessible via Exosphere, (2) it will have an additional user called `exouser`, and (3) it can be logged into using `exouser` without an SSH key. The password for this user is given on the instance's page in Exosphere. Because of this additional user, anyone in our project can log into this instance, so **it is not safe to store your credentials on** (unless you fully trust everyone in our project). You can also log into it via SSH with the same `ssh ubuntu@<ip address>` form as your original instance, but with the new VM's IP address (which you can find on Exosphere).
+
+# Basic instance access and management
+
+### SSH access
+
+SSH into your instance using `ssh ubuntu@<ip address>`. You can find the IP address of your instance in Exosphere, under our project/allocation, under Instances. You may need to remove the user filter that is on by default.
+
+### Remote desktop access
+
+To access a graphical remote desktop in a browser tab (currently only applicable to instances created via Exosphere), navigate to that instance's page in [Exosphere](https://jetstream2.exosphere.app/) and click the  "Web Desktop" button.
+
+### Shelving and unshelving
+
+It is **very important** that you shelve your instances when not using them, especially the larger instances. Do this via the instance's page in [Exosphere](https://jetstream2.exosphere.app/), under the Actions menu in the top right. Note that this has the same effect as powering off a computer; i.e. all unsaved work will be lost and next time you will start from a fresh boot. Unshelve your instance in the same way, but selecting Unshelve in the Actions menu.
+
+### Resizing
+
+Resize an instance via the Actions menu on the top right of the instance page in [Exosphere](https://jetstream2.exosphere.app/). This is super useful to enable you do do simple tasks like coding and low-compute testing with a small instance (uses less of our allocation budget) and then sizing up when necessary for large compute jobs. Note that resizing involves a reboot, so any unsaved work will be lost.
  
 ## Jupyter notebook
 
