@@ -70,7 +70,7 @@ Instances have very limited storage specific to the instance, but they are set u
 
 #### Code repositories: development
 
-For code development, each person should create a subfolder `/ofo-share/repos-<firstname>` to hold all their code repositories. Doing it this way (rather than everyone accessing the same code files, allows each person to work in their own branch and make their own changes that don't affect other people. The code you modify will be accessible to other people (via their own copies of the repo) when you push your commits.
+For code development, each person should create a subfolder `/ofo-share/repos-<firstname>` to hold all their code repositories. Doing it this way (rather than everyone accessing the same code files) allows each person to work in their own branch and make their own changes that don't affect other people. The code you modify will be accessible to other people (via their own copies of the repo) when you push your commits.
 
 In contrast to **code** development, the **data** that the repo operates on should be in a general project data folder so that everyone can access it (so we don't need multiple copies of the data on `/ofo-share/`.
 
