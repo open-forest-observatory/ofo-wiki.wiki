@@ -21,15 +21,15 @@ These steps are required once for each new VM that a user desires. This should b
 The steps to create a new instance(s) are:
 
 1. Go to [CACAO](https://cacao.jetstream-cloud.org) and select the Deployments tab on the left. Click Add Deployment, select the OFO dev template from the list, and click Next.
-  1. For Instance Name, enter a name that's descriptive to you and starts with your name. For example, `derek-dev` or simply `derek`.
-  1. For Boot Image Name, choose the most recent featured Ubuntu image.
-  1. Enter the desired number of instances (usually 1).
-  1. Enter a flavor (size). Start with m3.small or m3.quad, as you can always resize later when you need more compute.
-  1. Enter the Manila share key and Metashape license server IP address found in the OFO Credentials google doc shared with all OFO members.
-  1. Click Advanced, enable Configure Boot Disk, change Boot Type to Volume, and enter 60 GB unless you know you will need something larger. Normally you won't because most data is stored on `/ofo-share` which is not part of this 60 GB.
+    1. For Instance Name, enter a name that's descriptive to you and starts with your name. For example, `derek-dev` or simply `derek`.
+    1. For Boot Image Name, choose the most recent featured Ubuntu image.
+    1. Enter the desired number of instances (usually 1).
+    1. Enter a flavor (size). Start with m3.small or m3.quad, as you can always resize later when you need more compute.
+    1. Enter the Manila share key and Metashape license server IP address found in the OFO Credentials google doc shared with all OFO members.
+    1. Click Advanced, enable Configure Boot Disk, change Boot Type to Volume, and enter 60 GB unless you know you will need something larger. Normally you won't because most data is stored on `/ofo-share` which is not part of this 60 GB.
 1. SSH into the machine: `ssh <username>@<ip address>`
-  1. Your username is the same as your [ACCESS-CI](https://access-ci.org/) username.
-  1. If you lose track of the IP address, you can find it in [CACAO](https://cacao.jetstream-cloud.org/): go to Deployments and select the deployment you want to access.
+    1. Your username is the same as your [ACCESS-CI](https://access-ci.org/) username.
+    1. If you lose track of the IP address, you can find it in [CACAO](https://cacao.jetstream-cloud.org/): go to Deployments and select the deployment you want to access.
 1. [Only necessary if you want to access RStudio Server; can be done at a later time:] Set a password for your user: `sudo passwd <username>`. Choose a secure password because if others can guess it they could access our VMs and shared data volume.
 
 You should be the only one who can access this instance/VM, so it should be safe to store credentials on. Examples of credentials you might store are: a Box account login (stored in `rclone`; see below), so you can transfer files between the VM and Box; GitHub credentials, so you can push to repos without entering a password every time.
