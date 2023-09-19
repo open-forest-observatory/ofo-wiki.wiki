@@ -4,20 +4,23 @@
 
 These steps are required once per new user.
 
-1. Create an [ACCESS](https://access-ci.org/) account and provide your username to Derek, Mike, or Tyson so they can add you to our project.
-1. Create (or locate an existing) SSH key.
-1. Add your public SSH key in [Exosphere](https://jetstream2.exosphere.app/): Log in with your ACCESS credentials (once added to our project), go to our project/allocation, click Create in the top right, and click SSH Public Key. Enter a public key name (e.g. `derek-laptop01`) and the key text.
+1. Create an [ACCESS](https://access-ci.org/) account and provide your username to Derek, Jeff, or Tyson, so they can add you to our project.
+1. Create (or locate an existing) SSH key. Here's [a detailed tutorial](https://happygitwithr.com/ssh-keys) with some good context (you can skip the R-specific parts).
+1. [Once added to our ACCESS project:] Add your public SSH key in [CACAO](https://cacao.jetstream-cloud.org/): Log in with your ACCESS credentials, go to Credentials, click Add Credential in the top right, and click SSH Public Key. Enter a public key name (e.g. `derek-laptop01`) and paste in the key text.
+1. Add your public SSH key in [Exosphere](https://jetstream2.exosphere.app/): Log in with your ACCESS credentials (once added to our project), go to our project/allocation (BIO220124), click Create in the top right, and click SSH Public Key. Enter a public key name (e.g. derek-laptop01) and paste in the key text.
 
 ### New VMs
 
-These steps are required once for each new VM that a user desires. This should be done during initial onboarding (after the new user steps above), and it can also be done whenever an updated VM is desired. There are two main types of updates that may trigger users to want a new VM:
+These steps are required once for each new VM that a user desires. This should be done during initial onboarding (after the new user steps above), and it can also be done whenever an updated VM is desired. There are several events that may trigger users to want a new VM:
 
 - Jetstream2 updates their featured Ubuntu image
 - OFO updates its [development VM template](https://github.com/open-forest-observatory/cacao-terraform-ofo) (which is applied on top of the current Jetstream2 featured Ubuntu image)
+- You need more compute nodes
+- You screwed up your VM configuration and want to start fresh
 
-VM creation is currently a partially manual process, until CyVerse's CACAO is able to support custom templates (in active development). Currently, to obtain a new VM:
+The steps to create a new instance(s) are:
 
-1. Ask Jeremy (optionally via Derek) to create one for you, with a name in the sequence `ofodev-<firstname>-01`. Provide the text of your public SSH key, which you'll use to log in to the VM. They will provide you with the VM's IP address. Wait for the machine to build (may take about 30 min).
+1. Go to [CACAO](https://cacao.jetstream-cloud.org) and select the Deployments tab on the left. Click Add Deployment, select the OFO dev template from the list, and click Next. For Instance Name, enter a name that's descriptive to you and starts with your name. For example, `derek-dev` or simply `derek`.
 1. SSH into the machine: `ssh ubuntu@<ip address>`
   1. If you lose track of the IP address, you can find it in [Exosphere](https://jetstream2.exosphere.app/): go to our project/allocation, click on Instances, clear the filter for instance creation user, and find your VM by name.
 1. Remove all SSH keys except yours: `nano ~/.ssh/authorized_keys` and delete all lines except the one with your public key. Note that if you lose your private key, you will not be able to log in.
