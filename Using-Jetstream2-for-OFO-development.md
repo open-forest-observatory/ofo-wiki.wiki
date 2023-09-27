@@ -27,10 +27,11 @@ The steps to create a new instance(s) are:
     1. Enter a flavor (size). Start with m3.small or m3.quad, as you can always resize later when you need more compute.
     1. Enter the Manila share key and Metashape license server IP address found in the OFO Credentials google doc shared with all OFO members.
     1. Click Advanced, enable Configure Boot Disk, change Boot Type to Volume, and enter 60 GB unless you know you will need something larger. Normally you won't because most data is stored on `/ofo-share` which is not part of this 60 GB.
-1. SSH into the machine: `ssh <username>@<ip address>`
+1. [Only necessary if you want to access RStudio Server; can be done at a later time:] SSH into the machine and change your password
+    1. `ssh <username>@<ip address>`
     1. Your username is the same as your [ACCESS-CI](https://access-ci.org/) username.
     1. If you lose track of the IP address, you can find it in [CACAO](https://cacao.jetstream-cloud.org/): go to Deployments and select the deployment you want to access.
-1. [Only necessary if you want to access RStudio Server; can be done at a later time:] Set a password for your user: `sudo passwd <username>`. Choose a secure password because if others can guess it they could access our VMs and shared data volume.
+    1. Set a password for your user: `sudo passwd <username>`. Choose a secure password because if others can guess it they could access our VMs and shared data volume.
 
 You should be the only one who can access this instance/VM, so it should be safe to store credentials on. Examples of credentials you might store are: a Box account login (stored in `rclone`; see below), so you can transfer files between the VM and Box; GitHub credentials, so you can push to repos without entering a password every time.
 
@@ -46,7 +47,19 @@ To access a graphical remote desktop in a browser tab, navigate to that instance
 
 ### Shelving and unshelving
 
-It is **very important** that you shelve your instances when not using them, especially the larger instances. Do this via the instance's page in [CACAO](https://cacao.jetstream-cloud.org/) under Deployments, by pressing the square Stop button. Note that this has the same effect as powering off a computer; i.e. all unsaved work will be lost, and next time you will start from a fresh boot. Unshelve your instance in the same way, but pressing the triangle Play (unshelve) button.
+It is **very important** that you shelve your instances when not using them, especially the larger instances. 
+
+It's fastest to this via the instance's page in [Jetstream Exosphere](https://jetstream2.exosphere.app/exosphere/):
+    1. Go to our project/allocation (BIO220124)
+    1. Click on Instances
+    1. Clear the filter
+    1. Click on your instance
+    1. In the top right under "Actions", select "Shelve"
+
+Note that this has the same effect as powering off a computer; i.e. all unsaved work will be lost, and next time you will start from a fresh boot. Use this same approach to unshelve your instance when you're ready to resume work, and to resize your instance if you need more compute or memory (see below).
+
+Shelving/unshelving can also be done via the [CACAO](https://cacao.jetstream-cloud.org/home) interface under Deployments, by pressing the square Stop button to shelve it (or triangle Play button to unshelve it). Using this method though, unshelving takes much longer because it does a check that the VM has all the configurations specified by our template, a generally unnecessary step.
+
 
 ### Resizing
 
