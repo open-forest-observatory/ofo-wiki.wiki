@@ -50,6 +50,7 @@ To access a graphical remote desktop in a browser tab, navigate to that instance
 It is **very important** that you shelve your instances when not using them, especially the larger instances. 
 
 It's fastest to this via the instance's page in [Jetstream Exosphere](https://jetstream2.exosphere.app/exosphere/):
+
     1. Go to our project/allocation (BIO220124)
     1. Click on Instances
     1. Clear the filter
@@ -70,6 +71,7 @@ Resizing is not currently available in CACAO, but you can resize using an altern
 ### More details
 
 More details on instance access and management can be found in the [Jetstream2 documentation](https://docs.jetstream-cloud.org/), including:
+
 - [Instance Management Actions](https://docs.jetstream-cloud.org/ui/exo/manage/#instance-management-actions)
 
 Note that some instance interactions available via the Exosphere interface are not available for instances created via CACAO.
