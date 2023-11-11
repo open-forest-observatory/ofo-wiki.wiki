@@ -1,8 +1,14 @@
+# DVC
+
+
+
 # DataLad
 
 ## Create and "publish" dataset
 
-* Create a dataset: `datalad create -c text2git <name-of-dataset>`
+* Create a dataset (git repo): `datalad create -c text2git <name-of-dataset>` and `cd` into it
+* Optionally make larger text files be stored outside the git repo, in the 'annex' (by default the `text2git` config makes all text files be stored in the git repo): `nano .gitattributes` and change `...(mimeencoding=binary)and(largerthan=0)...` to `(mimeencoding=binary)or(largerthan=10kb)`
+  * Then commit this change to the git repo
 * Change to the newly created directory and copy some files there (can use `datalad download-url` to track provenance in metadata)
 * Check status: `datalad status`
 * Save (commit) its state: `datalad save -m "<message>"` (optionally specific specific files/folders to save)
