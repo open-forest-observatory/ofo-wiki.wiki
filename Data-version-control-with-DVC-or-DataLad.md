@@ -1,0 +1,32 @@
+# DataLad
+
+## Create and "publish" dataset
+
+* Create a dataset: `datalad create -c text2git <name-of-dataset>`
+* Change to the newly created directory and copy some files there (can use `datalad download-url` to track provenance in metadata)
+* Check status: `datalad status`
+* Save (commit) its state: `datalad save -m "<message>"` (optionally specific specific files/folders to save)
+* 
+
+
+## Modify dataset
+
+
+## Clone existing remote dataset (with metadata on GitHub and files on CyVerse)
+
+* `datalad clone <github url>`
+* Enable the 'siblings' (data storage remotes): run the `datalad siblings ...` command suggested in output of `clone` command. For CyVerse WebDAV, enter username and password when prompted.
+* Check that the siblings were added: `datalad siblings`. You should see `origin`, `here`, and `cyverse`. `(+)` means it contains data files, not just pointers/metadata.
+* Set up your repo to push data to cyverse whenever you commit metadata changes to github (from the root of the repo): `datalad create-sibling-github -d . <name-of-repo> --publish-depends cyverse --existing reconfigure`
+  * It would be great if we could find a way to have this setting saved in the DataLad settings in the GitHub repo so all clones use it by default.
+* Locally download a file/folder/glob: `datalad get <file/folder/glob>`
+* Modify the data locally
+* Push your changes
+  * to GitHub (for metadata): datalad push --to origin
+  * and CyVerse (for files):  datalad push --data anything
+    * Note: I haven't figured out why it doesn't work to push data with `datalad push --to cyverse` the way it does if you're the one who created the dataset. Also there should be a way to configure it to push to the `cyverse` 'sibling' automatically upon push to origin.
+
+* Sync (pointers/metadata only) with remote changes on GitHub: `datalad update --how merge`
+
+
+
