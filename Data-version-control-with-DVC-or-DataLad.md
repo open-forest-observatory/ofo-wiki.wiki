@@ -21,10 +21,8 @@
   * It would be great if we could find a way to have this setting saved in the DataLad settings in the GitHub repo so all clones use it by default.
 * Locally download a file/folder/glob: `datalad get <file/folder/glob>`
 * Modify the data locally
-* Push your changes
-  * to GitHub (for metadata): datalad push --to origin
-  * and CyVerse (for files):  datalad push --data anything
-    * Note: I haven't figured out why it doesn't work to push data with `datalad push --to cyverse` the way it does if you're the one who created the dataset. Also there should be a way to configure it to push to the `cyverse` 'sibling' automatically upon push to origin.
+* Push your changes datalad push --to origin
+    * Note: I haven't figured out why it doesn't work to push data with `datalad push --to cyverse` the way it does if you're the one who created the dataset. (This is only relevant if you have not set up the repo to push to cyverse whenver commiting to github as instructed above. However, a workaround appears to be `datalad push --data anything` though I'm not completely sure what this is intended for.
 
 * Sync (pointers/metadata only) with remote changes on GitHub: `datalad update --how merge`
 
