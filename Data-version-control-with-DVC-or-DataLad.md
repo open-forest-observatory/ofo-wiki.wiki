@@ -4,16 +4,20 @@
 
 # DataLad
 
-## Create and "publish" dataset
+## Create and publish dataset
 
 * Create a dataset (git repo): `datalad create -c text2git <name-of-dataset>` and `cd` into it
 * Optionally make larger text files be stored outside the git repo, in the 'annex' (by default the `text2git` config makes all text files be stored in the git repo): `nano .gitattributes` and change `...(mimeencoding=binary)and(largerthan=0)...` to `(mimeencoding=binary)or(largerthan=10kb)`
   * Then commit this change to the git repo
-* Change to the newly created directory and copy some files there (can use `datalad download-url` to track provenance in metadata)
+* Copy data files into the repo (can use `datalad download-url` to track provenance in metadata)
+  * Note to self: download raw imagery: `rclone copy gdrive:Natural_Reserves_Bucciarelli/KMZs original/KMZs --transfers 16 --progress --drive-shared-with-me`
 * Check status: `datalad status`
 * Save (commit) its state: `datalad save -m "<message>"` (optionally specific specific files/folders to save)
-* 
-
+  * It took about 30 min to save a dataset of ~6000 drone images. Interested to know if plain git-annex would be faster.
+* Create Cyverse remote ('sibling') for data: `WEBDAV_USERNAME=<username> WEBDAV_PASSWORD=<password> git annex initremote cyverse type=webdav url=https://data.cyverse.org/dav/iplant/projects/ofo/datalad-testing2 chunk=50mb encryption=none` (you can alternatively set the username and password env vars in advance of this call)
+* Create github remote repo ('sibling') for metadata and small files: `create-sibling-github -d . -s github-ofo ucnrs-data --github-organization open-forest-observatory --publish-depends cyverse`. The last part sets it up to trigger data upload to cyverse whenever the metadata is committed to github; otherwise you'd need two commands every time.
+  * Note: Once I got an error `Failed to create the collection: Prompt dismissed..` and the solution (I'm not clear on why) was to first run `export PYTHON_KEYRING_BACKEND=keyring.backends.null.Keyring` per [this post](https://github.com/python-poetry/poetry/issues/1917#issuecomment-1380429197).
+* Push the data and metadata to cyverse & github: `datalad push --to github-ofo`
 
 ## Modify dataset
 
