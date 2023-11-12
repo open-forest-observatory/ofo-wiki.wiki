@@ -15,9 +15,6 @@
   * Note: Once I got an error `Failed to create the collection: Prompt dismissed..` and the solution (I'm not clear on why) was to first run `export PYTHON_KEYRING_BACKEND=keyring.backends.null.Keyring` per [this post](https://github.com/python-poetry/poetry/issues/1917#issuecomment-1380429197).
 * Push the data and metadata to cyverse & github: `datalad push --to github-ofo`
 
-## Modify dataset
-
-
 ## Clone existing remote dataset (with metadata on GitHub and files on CyVerse)
 
 * `datalad clone <github url>`
@@ -45,6 +42,7 @@
 * Added all images in a directory individually to DVC tracking with `dvc add *` but then could not find an equivalent `dvc remove *` to remove them all. Clearly adding all images individually is not the intended use method.
 
 ## Notes to self for config
+
 * `git init`, `dvc init`, add files to repo.
 * dvc remote add -d cyverse webdavs://data.cyverse.org/dav/iplant/projects/ofo/datalad-testing4
 * dvc remote modify --local cyverse_public user <cyverse username>
