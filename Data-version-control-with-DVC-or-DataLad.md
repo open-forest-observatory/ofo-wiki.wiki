@@ -1,6 +1,15 @@
 # DVC
 
+## Notes
 
+* `dvc pull` can be given paths inside tracked directories. But **how do you know the directory listing** in order to request them?
+* When you add files/dirs to the repo, you have to explicitly `dvc add` each one (at whatever level you want them to be tracked), whereas git-annex can automatically track all of them; there are no separate units that are tracked, just all files.
+
+* Added all images in a directory individually with `dvc add *` but then could not find an equivalent `dvc remove *` to remove them all
+
+* dvc remote add -d cyverse webdavs://data.cyverse.org/dav/iplant/projects/ofo/datalad-testing4
+* dvc remote modify --local cyverse_public user <cyverse username>
+* dvc remote modify --local cyverse_public password <cyverse password>
 
 # DataLad
 
