@@ -1,16 +1,3 @@
-# DVC
-
-## Notes
-
-* `dvc pull` can be given paths inside tracked directories. But **how do you know the directory listing** in order to request them?
-* When you add files/dirs to the repo, you have to explicitly `dvc add` each one (at whatever level you want them to be tracked), whereas git-annex can automatically track all of them; there are no separate units that are tracked, just all files.
-
-* Added all images in a directory individually with `dvc add *` but then could not find an equivalent `dvc remove *` to remove them all
-
-* dvc remote add -d cyverse webdavs://data.cyverse.org/dav/iplant/projects/ofo/datalad-testing4
-* dvc remote modify --local cyverse_public user <cyverse username>
-* dvc remote modify --local cyverse_public password <cyverse password>
-
 # DataLad
 
 ## Create and publish dataset
@@ -45,5 +32,21 @@
 
 * Sync (pointers/metadata only) with remote changes on GitHub: `datalad update --how merge`
 
+# DVC
 
+## Notes on usage challenges
 
+* `dvc pull` can be given paths inside tracked directories. You can specify the actual file you want (as opposed to the *.dvc file). But **how do you know the directory listing** in order to request them?
+  * With git-annex you can see the file listing because all the files show up as broken symlinks (until you pull the data, when they become unbroken).
+* When you use `dvc pull` on a granular data sub-component of a tracked directory and then modify that file, are the granular file-level changes tracked anywhere?
+  * No. DVC will tell you that the tracked directory was changed, but it seems you have to know which file was change in order to do `dvc add <the-changed-file>` (or maybe you can do `dvc add <tracked-directory>` and it will add the changes to the file. Also, it will not tell you what sub-files were changed, it only knows that something changed in the directory.
+* If you download part of the full data repo (even everything associated with a  and then update it, you can't just do a generic `dvc push` to push the changes and "sync" your local changes with the data storage remote. You get an error related to the data files that you never downloaded. Also, if the files you download were a subset of the files within the directory tracked by `folder1.dvc` and you then do `dvc push folder1`, this will have unintended consequences because it will have the effect of permanently deleting all the files in that folder other than the ones you did download. The only way to download, modify, and push a subset of files in a tracked folder is to explicitly push those files.
+* When you add files/dirs to the repo, you have to explicitly `dvc add` each one (at whatever level you want them to be tracked), whereas git-annex can automatically track all of them; there are no separate units that are tracked, just all files.
+* Added all images in a directory individually with `dvc add *` but then could not find an equivalent `dvc remove *` to remove them all. Clearly adding all images individually is not the intended use method.
+
+## Notes to self for config
+* `git init`, `dvc init`, add files to repo.
+* dvc remote add -d cyverse webdavs://data.cyverse.org/dav/iplant/projects/ofo/datalad-testing4
+* dvc remote modify --local cyverse_public user <cyverse username>
+* dvc remote modify --local cyverse_public password <cyverse password>
+* Mostly followed [this](https://dvc.org/doc/start/data-management/data-versioning)
