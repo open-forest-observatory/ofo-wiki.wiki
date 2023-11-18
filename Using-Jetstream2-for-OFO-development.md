@@ -118,6 +118,37 @@ Use RStudio Server; don't use RStudio GUI via a remote desktop. RStudio Server h
 
 **Accessing `/ofo-share/` from the RStudio Server file browser:** The RStudio Server file browser defaults to the `~/` directory. To access a higher-level directory on the instance (and specifically the `/ofo-share/` folder), you need to click the `...` in the top  right of the file browser and enter `/` at the prompt. Then you will see all top-level directories on the instance and you can navigate to `/ofo-share/`.
 
+### VS Code for R
+
+#### Connecting to remote server from VS Code: first time
+
+- Install the the VS Code extension "Remote - SSH"
+- Connect to the remote VM by clicking the '><' button in the bottom left
+- Click 'Connect to host'.
+- Click 'Add new SSH host'. Type `ssh <your_access_username>@<vm_ip_address>`.
+- When prompted, choose to update the SSH config in `/home/<username>/.ssh/config`
+- Click the '><' button again, then 'Connect to host...', then select the host you just added. You may need to repond 'Yes' to accept the fingerprint of the host.
+
+#### Connecting to remote server from VS Code: after first time
+
+- Click the '><' button, then 'Connect to host...', then select the host IP (or name) you want to connect to.
+- Open a code folder on the remote host by clicking 'Open folder...'. You'll probably want to navigate up the directories (`..`) and into `/ofo-share/repos-<yourname>/`.
+
+#### Setting up VS Code for R
+
+Note that if you want to set up your local machine for R editing too, the steps below are not complete because some of them have already been completed on the OFO VM image. For full steps, [see here](https://code.visualstudio.com/docs/languages/r).
+
+- Open the plugins pane (click on the 4 blocks icon in the left)
+- Find the `R` plugin. Install it locally. Then click 'Install in SSH'.
+- Find the `R Debugger` plugin. Install it locally. Then click 'Install in SSH'.
+- **Set up the radian R terminal** (it has autocompletion, syntax highlighting, etc): 
+  - In the extensions pane, click the gear next to the R extension, and click 'Extension settings'. Find the setting 'Rterm: Linux'. In the box, enter `/opt/radian`. NOTE: If your local machine is linux, this setting will also apply there. Therefore I recommend you put a symlink to your local radian binary (likely located at `~/.local/bin/radian`) at `/opt/radian`. This is how the VM is set up.
+  - Enable the extension's "bracketed paste" option: In the extension settings, find the setting 'Bracketed Paste' and check the box.
+- Code linting is enabled by default. To change what types of issues get flagged by the linter, [see here](https://code.visualstudio.com/docs/languages/r#_linting).
+
+
+ 
+
 ### Run command line processes without staying connected
 
 Many types of command line processes are long-running and you don't want to have to stay signed in via an SSH connection to keep them running. Examples include large `rclone` data transfers and long data processing runs. To create processes that stay running even when your SSH connection closes, one approach is to use the [`tmux`](https://github.com/tmux/tmux/wiki) or [`screen`](https://www.gnu.org/software/screen/manual/screen.html) tools.
