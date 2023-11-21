@@ -11,7 +11,7 @@
 * Save (commit) its state: `datalad save -m "<message>"` (optionally specific specific files/folders to save)
   * It took about 30 min to save a dataset of ~6000 drone images. Interested to know if plain git-annex would be faster.
 * Create Cyverse remote ('sibling') for data: `WEBDAV_USERNAME=<username> WEBDAV_PASSWORD=<password> git annex initremote cyverse type=webdav url=https://data.cyverse.org/dav/iplant/projects/ofo/datalad-testing2 chunk=50mb encryption=none` (you can alternatively set the username and password env vars in advance of this call)
-* Create github remote repo ('sibling') for metadata and small files: `create-sibling-github -d . -s github-ofo ucnrs-data --github-organization open-forest-observatory --publish-depends cyverse`. The last part sets it up to trigger data upload to cyverse whenever the metadata is committed to github; otherwise you'd need two commands every time.
+* Create github remote repo ('sibling') for metadata and small files: `datalad create-sibling-github -d . -s github-ofo ucnrs-data --github-organization open-forest-observatory --publish-depends cyverse`. The last part sets it up to trigger data upload to cyverse whenever the metadata is committed to github; otherwise you'd need two commands every time.
   * Note: Once I got an error `Failed to create the collection: Prompt dismissed..` and the solution (I'm not clear on why) was to first run `export PYTHON_KEYRING_BACKEND=keyring.backends.null.Keyring` per [this post](https://github.com/python-poetry/poetry/issues/1917#issuecomment-1380429197).
 * Push the data and metadata to cyverse & github: `datalad push --to github-ofo`
 
@@ -19,6 +19,7 @@
 
 * `datalad clone <github url>`
 * Enable the 'siblings' (data storage remotes): run the `datalad siblings ...` command suggested in output of `clone` command. For CyVerse WebDAV, enter username and password when prompted.
+  * Note: Once I got an error `Failed to create the collection: Prompt dismissed..` and the solution (I'm not clear on why) was to first run `export PYTHON_KEYRING_BACKEND=keyring.backends.null.Keyring` per [this post](https://github.com/python-poetry/poetry/issues
 * Check that the siblings were added: `datalad siblings`. You should see `origin`, `here`, and `cyverse`. `(+)` means it contains data files, not just pointers/metadata.
 * Set up your repo to push data to cyverse whenever you commit metadata changes to github (from the root of the repo): `datalad create-sibling-github -d . <name-of-repo> --publish-depends cyverse --existing reconfigure`
   * It would be great if we could find a way to have this setting saved in the DataLad settings in the GitHub repo so all clones use it by default.
@@ -28,6 +29,19 @@
     * Note: I haven't figured out why it doesn't work to push data with `datalad push --to cyverse` the way it does if you're the one who created the dataset. (This is only relevant if you have not set up the repo to push to cyverse whenver commiting to github as instructed above. However, a workaround appears to be `datalad push --data anything` though I'm not completely sure what this is intended for.
 
 * Sync (pointers/metadata only) with remote changes on GitHub: `datalad update --how merge`
+
+## Add a Datalad dataset as a subdataset within an existing git repo
+
+* `cd` into your git repo
+* Not sure if necessary: make your git repo a Datalad repo too: `datalad create --force --no-annex`
+* Clone the existing dataset into your top-level repo as a 'subdataset': `datalad clone --dataset . <github url>`
+* `cd` into the new subdataset
+* Enable siblings as described above
+* Continue in above section at "Set up your repo to push data to cyverse"
+
+## Delete a remote
+
+* Edit the `.git/config` file and delete the respective remote entries.
 
 # DVC
 
