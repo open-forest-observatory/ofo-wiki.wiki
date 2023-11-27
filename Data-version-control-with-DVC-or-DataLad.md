@@ -11,7 +11,12 @@
 * Save (commit) its state: `datalad save -m "<message>"` (optionally specific specific files/folders to save)
   * It took about 30 min to save a dataset of ~6000 drone images. Interested to know if plain git-annex would be faster.
 * Create Cyverse remote ('sibling') for data: `WEBDAV_USERNAME=<username> WEBDAV_PASSWORD=<password> git annex initremote cyverse type=webdav url=https://data.cyverse.org/dav/iplant/projects/ofo/datalad-testing2 chunk=50mb encryption=none` (you can alternatively set the username and password env vars in advance of this call)
-* Create github remote repo ('sibling') for metadata and small files: `datalad create-sibling-github -d . -s github-ofo ucnrs-data --github-organization open-forest-observatory --publish-depends cyverse`. The last part sets it up to trigger data upload to cyverse whenever the metadata is committed to github; otherwise you'd need two commands every time.
+* Create a Box (or other `rclone`-enabled remote) for data:
+  * Install rclone via `sudo apt install rclone`
+  * Set up rclone for your Box account via `rclone config`
+  * Run `sudo apt install git-annex-remote-rclone`
+  * Run `git annex initremote box type=external externaltype=rclone chunk=100MiB encryption=none target=<name of your remote in rclone> prefix=<path to the data folder in your Box account>`
+* Create github remote repo ('sibling') for metadata and small files: `datalad create-sibling-github -d . -s github-ofo ucnrs-data --github-organization open-forest-observatory --publish-depends cyverse <optionally: another --publish-depends for other data remotes>`. The `--publish-depends` part sets it up to trigger data upload to cyverse whenever the metadata is committed to github; otherwise you'd need two commands every time.
   * Note: Once I got an error `Failed to create the collection: Prompt dismissed..` and the solution (I'm not clear on why) was to first run `export PYTHON_KEYRING_BACKEND=keyring.backends.null.Keyring` per [this post](https://github.com/python-poetry/poetry/issues/1917#issuecomment-1380429197).
 * Push the data and metadata to cyverse & github: `datalad push --to github-ofo`
 
