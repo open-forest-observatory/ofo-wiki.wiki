@@ -5,6 +5,7 @@
 * Create a dataset (git repo): `datalad create -c text2git <name-of-dataset>` and `cd` into it
 * Optionally make larger text files be stored outside the git repo, in the 'annex' (by default the `text2git` config makes all text files be stored in the git repo): `nano .gitattributes` and change `...(mimeencoding=binary)and(largerthan=0)...` to `(mimeencoding=binary)or(largerthan=10kb)`
   * Then commit this change to the git repo
+* Consider [setting the hashing backend](https://git-annex.branchable.com/backends/) to be BLAKE2B160E for > 2x faster hashing
 * Copy data files into the repo (can use `datalad download-url` to track provenance in metadata)
   * Note to self: download raw imagery: `rclone copy gdrive:Natural_Reserves_Bucciarelli/KMZs original/KMZs --transfers 16 --progress --drive-shared-with-me`
 * Check status: `datalad status`
@@ -16,11 +17,9 @@
   * Set up rclone for your Box account via `rclone config`
   * Run `sudo apt install git-annex-remote-rclone`
   * Run `git annex initremote box type=external externaltype=rclone chunk=100MiB encryption=none target=<name of your remote in rclone> prefix=<path to the data folder in your Box account>`
-* Create a GIN remote for data (following instruction here):
+* Create a GIN remote for data (following instructions [here](https://handbook.datalad.org/en/latest/basics/101-139-gin.html)):
   * Create a GIN repo via the GIN web interface and copy the SSH URL of the repo
   * Run `datalad siblings add -d . --name gin --url <SSH URL of GIN repo>`
-
-
 * Create github remote repo ('sibling') for metadata and small files: `datalad create-sibling-github -d . -s github-ofo ucnrs-data --github-organization open-forest-observatory --publish-depends cyverse <optionally: another --publish-depends for other data remotes>`. The `--publish-depends` part sets it up to trigger data upload to cyverse whenever the metadata is committed to github; otherwise you'd need two commands every time.
   * Note: Once I got an error `Failed to create the collection: Prompt dismissed..` and the solution (I'm not clear on why) was to first run `export PYTHON_KEYRING_BACKEND=keyring.backends.null.Keyring` per [this post](https://github.com/python-poetry/poetry/issues/1917#issuecomment-1380429197).
 * Push the data and metadata to cyverse & github: `datalad push --to github-ofo`
@@ -36,9 +35,8 @@
 * Locally download a file/folder/glob: `datalad get <file/folder/glob>`
 * Modify the data locally
 * Push your changes datalad push --to origin
-    * Note: I haven't figured out why it doesn't work to push data with `datalad push --to cyverse` the way it does if you're the one who created the dataset. (This is only relevant if you have not set up the repo to push to cyverse whenver commiting to github as instructed above. However, a workaround appears to be `datalad push --data anything` though I'm not completely sure what this is intended for.
-
-* Sync (pointers/metadata only) with remote changes on GitHub: `datalad update --how merge`
+    * Note: I haven't figured out why it doesn't work to push data with `datalad push --to cyverse` the way it does if you're the one who created the dataset. (This is only relevant if you have not set up the repo to push to cyverse whenever committing to github as instructed above. However, a workaround appears to be `datalad push --data anything` though I'm not completely sure what this is intended for.
+* Pull remote changes from GitHub (pointers/metadata only): `datalad update --how merge`
 
 ## Add a Datalad dataset as a subdataset within an existing git repo
 
